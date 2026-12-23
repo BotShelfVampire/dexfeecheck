@@ -1,0 +1,17 @@
+# DexFeeCheck
+
+> DexFeeCheck is a free static web calculator that estimates monthly and yearly trading fees and savings with the Axiom 10% referral fee discount, and compares spot trading fees across Solana trading apps (Axiom, Terminal, GMGN, Trojan, Photon) using figures from each project's official documentation. It is a reference calculator only and does not connect wallets or handle funds.
+
+Live URL: https://botshelfvampire.github.io/dexfeecheck/
+
+## Inputs and outputs
+- Inputs: monthly trading volume (USD), base fee rate (default 1%, Axiom's standard fee).
+- Outputs: fees before and after the 10% referral discount, monthly and yearly savings.
+
+## Scope
+- Market: Solana DEX / trading-app spot fees.
+- Comparison table lists only figures stated in official documentation (checked 2026-12-23); unconfirmed items are marked "Check official page".
+
+## Pages
+- [Home](https://botshelfvampire.github.io/dexfeecheck/)
+- [Sitemap](https://botshelfvampire.github.io/dexfeecheck/sitemap.xml)
