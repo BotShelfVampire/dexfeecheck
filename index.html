@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axiom Referral Code &amp; 10% Fee Discount Calculator | DexFeeCheck</title>
+  <meta name="description" content="Calculate monthly and yearly trading fee savings with the Axiom 10% referral fee discount, and compare spot fees across Axiom, Terminal, GMGN, Trojan and Photon.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111316'/%3E%3Cpath d='M6 22h6v-8H6zm7 0h6V8h-6zm7 0h6v-5h-6z' fill='%23d6d9de'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#top" id="top">DexFeeCheck <span data-i18n="brand_tag">Trading app fee reference</span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#calculator" data-i18n="nav_calc">Calculator</a>
+        <a href="#comparison" data-i18n="nav_compare">Comparison</a>
+        <a href="#sources" data-i18n="nav_sources">Sources</a>
+      </nav>
+      <button type="button" class="btn btn-ghost" id="langToggle">日本語</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 data-i18n="h1">Axiom Referral Code &amp; 10% Fee Discount Calculator</h1>
+      <p class="lead" data-i18n="lead">Enter your monthly trading volume to see Axiom fees before and after the 10% referral discount. Figures use Axiom's standard 1% fee unless you change the rate.</p>
+    </section>
+
+    <section id="calculator" class="panel" aria-labelledby="calcTitle">
+      <h2 id="calcTitle" data-i18n="calc_h">Savings calculator</h2>
+      <div class="calc-grid">
+        <div class="inputs">
+          <label for="volume" data-i18n="vol_label">Monthly trading volume (USD)</label>
+          <div class="field">
+            <span class="prefix">$</span>
+            <input id="volume" type="text" inputmode="decimal" autocomplete="off" value="50000">
+          </div>
+          <div class="quick" role="group" aria-labelledby="quickLabel">
+            <span id="quickLabel" class="muted small" data-i18n="quick_label">Quick select</span>
+            <button type="button" class="btn btn-quick" data-quick="10000">$10k</button>
+            <button type="button" class="btn btn-quick" data-quick="50000" aria-pressed="true">$50k</button>
+            <button type="button" class="btn btn-quick" data-quick="100000">$100k</button>
+            <button type="button" class="btn btn-quick" data-quick="500000">$500k</button>
+            <button type="button" class="btn btn-quick" data-quick="1000000">$1M</button>
+          </div>
+
+          <label for="rate" data-i18n="rate_label">Base fee rate (%)</label>
+          <div class="rate-row">
+            <input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="1">
+            <button type="button" class="btn btn-ghost" id="resetRate" data-i18n="reset_rate">Reset to 1%</button>
+          </div>
+          <p class="muted small" data-i18n="rate_hint">Default 1% is Axiom's standard fee. Adjust it to model a different rate.</p>
+
+          <div class="disc-row">
+            <span class="muted" data-i18n="discount_label">Referral discount</span>
+            <span class="disc-val">10%</span>
+          </div>
+        </div>
+
+        <div class="outputs" aria-live="polite">
+          <div class="out">
+            <span class="out-label" data-i18n="out_before">Monthly fee, no discount</span>
+            <span class="out-val" id="outBefore">$500.00</span>
+          </div>
+          <div class="out">
+            <span class="out-label" data-i18n="out_after">Monthly fee, with 10% discount</span>
+            <span class="out-val" id="outAfter">$450.00</span>
+          </div>
+          <div class="out out-hl">
+            <span class="out-label" data-i18n="out_month">Monthly savings</span>
+            <span class="out-val" id="outMonth">$50.00</span>
+          </div>
+          <div class="out out-hl">
+            <span class="out-label" data-i18n="out_year">Yearly savings</span>
+            <span class="out-val" id="outYear">$600.00</span>
+          </div>
+          <div class="out out-sub">
+            <span class="out-label" data-i18n="out_rate">Effective fee rate after discount</span>
+            <span class="out-val" id="outRate">0.9%</span>
+          </div>
+        </div>
+      </div>
+      <p class="muted small formula" data-i18n="formula">Fee = volume × fee rate. Discounted fee = fee × (1 − 10%). Yearly savings = monthly savings × 12. Network (gas/priority) fees are not included.</p>
+
+      <div class="refbox">
+        <div class="ref-main">
+          <span class="muted small" data-i18n="code_h">Axiom referral code</span>
+          <div class="code-row">
+            <code class="code" data-ref-code>PENDING_CODE</code>
+            <button type="button" class="btn" id="copyBtn" data-i18n="copy">Copy code</button>
+          </div>
+          <span class="muted small" data-code-note>Referral code not published yet.</span>
+        </div>
+        <a class="btn btn-primary" data-ref-link href="https://axiom.trade/" data-i18n="cta">Open Axiom</a>
+      </div>
+    </section>
+
+    <section id="comparison" class="panel" aria-labelledby="cmpTitle">
+      <h2 id="cmpTitle" data-i18n="cmp_h">Spot fee comparison</h2>
+      <p class="muted small" data-i18n="cmp_note">Only figures stated in each project's official documentation are listed. Unconfirmed items say "Check official page". Checked 2026-12-23.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="th_app">App</th>
+              <th scope="col" data-i18n="th_fee">Standard spot fee</th>
+              <th scope="col" data-i18n="th_discount">Discount / cashback</th>
+              <th scope="col" data-i18n="th_chains">Chains</th>
+              <th scope="col" data-i18n="th_src">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-axiom">
+              <th scope="row">Axiom</th>
+              <td class="num" data-i18n="r_axiom_fee">1%</td>
+              <td data-i18n="r_axiom_disc">10% fee discount when signing up via a referral link. Volume-tier cashback: Wood 0.05% up to Champion 0.25%.</td>
+              <td data-i18n="r_axiom_chains">Solana, BSC, Ethereum</td>
+              <td class="src">
+                <a href="https://docs.axiom.trade/getting-started/referral-program" target="_blank" rel="noopener">Referral Program</a>
+                <a href="https://docs.axiom.trade/getting-started/fees/axiom-fees" target="_blank" rel="noopener">Axiom Fees</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Terminal <span class="muted small">(formerly Padre)</span></th>
+              <td data-i18n="r_terminal_fee">Check official page</td>
+              <td data-i18n="r_terminal_disc">Up to 35% cashback on trading fees; 35% cashback for users who join via a referral link.</td>
+              <td data-i18n="r_terminal_chains">Solana, Ethereum, Base, BNB Chain, Arc, Robinhood, Elysium</td>
+              <td class="src">
+                <a href="https://docs.padre.gg/" target="_blank" rel="noopener">Terminal docs</a>
+                <a href="https://docs.padre.gg/padre-v2/rewards" target="_blank" rel="noopener">Rewards</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">GMGN</th>
+              <td class="num" data-i18n="r_gmgn_fee">1% per transaction</td>
+              <td data-i18n="r_gmgn_disc">No user-side discount stated in official docs (referral rebates are for referrers).</td>
+              <td data-i18n="r_gmgn_chains">Solana, BSC, Ethereum, Tron, Base, Blast</td>
+              <td class="src">
+                <a href="https://docs.gmgn.ai/index/gmgn-fees-settings" target="_blank" rel="noopener">GMGN Fees &amp; Settings</a>
+                <a href="https://docs.gmgn.ai/index/referral-link" target="_blank" rel="noopener">Referral Link</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Trojan</th>
+              <td class="num" data-i18n="r_trojan_fee">1% (successful transactions only)</td>
+              <td data-i18n="r_trojan_disc">20% cashback on trading fees for all users.</td>
+              <td data-i18n="r_trojan_chains">Solana</td>
+              <td class="src">
+                <a href="https://docs.trojanonsolana.com/overview/trojan-on-solana-faq" target="_blank" rel="noopener">Trojan FAQ</a>
+                <a href="https://docs.trojanonsolana.com/telegram-bot-user-guide/rewards-program" target="_blank" rel="noopener">Rewards Program</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Photon</th>
+              <td class="num" data-i18n="r_photon_fee">1% on every buy and sell</td>
+              <td data-i18n="r_photon_disc">Check official page</td>
+              <td data-i18n="r_photon_chains">Solana, Ethereum</td>
+              <td class="src">
+                <a href="https://pies-organization.gitbook.io/photon-trading/photon-on-sol/photon-fees-sol" target="_blank" rel="noopener">Photon fees (SOL)</a>
+                <a href="https://pies-organization.gitbook.io/photon-trading/photon-on-eth/photon-fees" target="_blank" rel="noopener">Photon fees (ETH)</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sources" class="panel" aria-labelledby="srcTitle">
+      <h2 id="srcTitle" data-i18n="src_h">Sources</h2>
+      <ul class="sources">
+        <li><a href="https://docs.axiom.trade/getting-started/referral-program" target="_blank" rel="noopener">docs.axiom.trade — Referral Program</a></li>
+        <li><a href="https://docs.axiom.trade/getting-started/fees/axiom-fees" target="_blank" rel="noopener">docs.axiom.trade — Axiom Fees</a></li>
+        <li><a href="https://docs.axiom.trade/getting-started/reward-system" target="_blank" rel="noopener">docs.axiom.trade — Reward System</a></li>
+        <li><a href="https://docs.padre.gg/" target="_blank" rel="noopener">docs.padre.gg — Terminal (formerly Padre)</a></li>
+        <li><a href="https://docs.padre.gg/padre-v2/rewards" target="_blank" rel="noopener">docs.padre.gg — Rewards</a></li>
+        <li><a href="https://docs.gmgn.ai/index/gmgn-fees-settings" target="_blank" rel="noopener">docs.gmgn.ai — GMGN Fees &amp; Settings</a></li>
+        <li><a href="https://docs.gmgn.ai/index/referral-link" target="_blank" rel="noopener">docs.gmgn.ai — Referral Link</a></li>
+        <li><a href="https://docs.trojanonsolana.com/overview/trojan-on-solana-faq" target="_blank" rel="noopener">docs.trojanonsolana.com — FAQ</a></li>
+        <li><a href="https://docs.trojanonsolana.com/telegram-bot-user-guide/rewards-program" target="_blank" rel="noopener">docs.trojanonsolana.com — Rewards Program</a></li>
+        <li><a href="https://pies-organization.gitbook.io/photon-trading/photon-on-sol/photon-fees-sol" target="_blank" rel="noopener">Photon Trading docs — Photon fees (SOL)</a></li>
+        <li><a href="https://pies-organization.gitbook.io/photon-trading/photon-on-eth/photon-fees" target="_blank" rel="noopener">Photon Trading docs — Photon fees (ETH)</a></li>
+      </ul>
+      <p class="muted small" data-i18n="src_axiom_note">Axiom docs were read from the Internet Archive copy because the live docs did not respond on 2026-12-23.</p>
+    </section>
+
+    <section id="safety-net" class="panel" aria-labelledby="pgTitle">
+      <details class="pg-details" id="pgDetails">
+        <summary id="pgTitle">
+          <span data-i18n="pg_heading">Keep the Safety Net Open</span>
+          <span class="pg-hint" data-i18n="pg_toggle_hint">10-Chain Voluntary MIT Maintenance</span>
+        </summary>
+        <div class="pg-body">
+          <p class="muted small" data-i18n="pg_lead">Zero-custody, MIT-licensed emergency safety infrastructure and open-source fee tools. If this calculator saved you fees, you can voluntarily support ongoing maintenance across 10 chains.</p>
+          <div class="qf-banner" id="qfBanner" hidden>
+            <span class="qf-text" data-i18n="qf_banner_text">QF Matching Active — $1 support gets amplified by the matching pool</span>
+            <a class="btn" id="qfBannerBtn" href="#" target="_blank" rel="noopener">Open Matching Round</a>
+          </div>
+          <div class="chain-grid" id="supportChainGrid"></div>
+          <p class="pg-disclaimer" data-i18n="pg_disclaimer">Voluntary, non-refundable donation for MIT open-source maintenance. No equity, no token, no SLA, no warranty, and no obligation of future work.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p data-i18n="foot_note">DexFeeCheck is an independent reference page and is not affiliated with Axiom or any app listed. Fees can change; confirm on each official page before trading.</p>
+      <p class="nfa" data-i18n="foot_nfa">Not financial advice.</p>
+      <p class="muted small">© 2026 DexFeeCheck</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
